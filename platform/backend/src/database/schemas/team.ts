@@ -40,7 +40,7 @@ export const teamMember = pgTable(
      */
     syncedFromSso: boolean("synced_from_sso").notNull().default(false),
     createdAt: timestamp("created_at").notNull(),
-  deletedAt: timestamp("deleted_at", { mode: "date" }),
+    deletedAt: timestamp("deleted_at", { mode: "date" }),
   },
   (table) => [
     index("team_member_team_id_user_id_idx").on(table.teamId, table.userId),
