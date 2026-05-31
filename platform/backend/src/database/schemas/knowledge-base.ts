@@ -9,6 +9,7 @@ const knowledgeBasesTable = pgTable(
     description: text("description"),
     status: text("status").notNull().default("active"),
     createdAt: timestamp("created_at", { mode: "date" }).notNull().defaultNow(),
+    deletedAt: timestamp("deleted_at", { mode: "date" }),
     updatedAt: timestamp("updated_at", { mode: "date" })
       .notNull()
       .defaultNow()

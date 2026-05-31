@@ -27,6 +27,7 @@ const conversationSharesTable = pgTable("conversation_shares", {
     .notNull()
     .default("organization"),
   createdAt: timestamp("created_at", { mode: "date" }).notNull().defaultNow(),
+  deletedAt: timestamp("deleted_at", { mode: "date" }),
 });
 
 export const conversationShareTeamsTable = pgTable(
@@ -39,6 +40,7 @@ export const conversationShareTeamsTable = pgTable(
       .notNull()
       .references(() => team.id, { onDelete: "cascade" }),
     createdAt: timestamp("created_at", { mode: "date" }).notNull().defaultNow(),
+  deletedAt: timestamp("deleted_at", { mode: "date" }),
   },
   (table) => ({
     pk: primaryKey({ columns: [table.shareId, table.teamId] }),
@@ -55,6 +57,7 @@ export const conversationShareUsersTable = pgTable(
       .notNull()
       .references(() => usersTable.id, { onDelete: "cascade" }),
     createdAt: timestamp("created_at", { mode: "date" }).notNull().defaultNow(),
+  deletedAt: timestamp("deleted_at", { mode: "date" }),
   },
   (table) => ({
     pk: primaryKey({ columns: [table.shareId, table.userId] }),

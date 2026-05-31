@@ -30,6 +30,7 @@ const trustedDataPoliciesTable = pgTable("trusted_data_policies", {
     .notNull()
     .default("mark_as_trusted"),
   createdAt: timestamp("created_at", { mode: "date" }).notNull().defaultNow(),
+  deletedAt: timestamp("deleted_at", { mode: "date" }),
   updatedAt: timestamp("updated_at", { mode: "date" })
     .notNull()
     .defaultNow()

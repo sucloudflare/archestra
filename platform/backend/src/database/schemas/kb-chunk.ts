@@ -52,6 +52,7 @@ const kbChunksTable = pgTable(
     metadataSuffixKeyword: text("metadata_suffix_keyword"),
     acl: jsonb("acl").$type<string[]>().notNull().default([]),
     createdAt: timestamp("created_at", { mode: "date" }).notNull().defaultNow(),
+    deletedAt: timestamp("deleted_at", { mode: "date" }),
   },
   (table) => [index("kb_chunks_document_id_idx").on(table.documentId)],
 );

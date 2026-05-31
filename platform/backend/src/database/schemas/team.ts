@@ -13,6 +13,7 @@ export const team = pgTable("team", {
     .notNull()
     .references(() => usersTable.id, { onDelete: "cascade" }),
   createdAt: timestamp("created_at").notNull(),
+  deletedAt: timestamp("deleted_at", { mode: "date" }),
   updatedAt: timestamp("updated_at")
     .$onUpdate(() => /* @__PURE__ */ new Date())
     .notNull(),
@@ -39,6 +40,7 @@ export const teamMember = pgTable(
      */
     syncedFromSso: boolean("synced_from_sso").notNull().default(false),
     createdAt: timestamp("created_at").notNull(),
+  deletedAt: timestamp("deleted_at", { mode: "date" }),
   },
   (table) => [
     index("team_member_team_id_user_id_idx").on(table.teamId, table.userId),

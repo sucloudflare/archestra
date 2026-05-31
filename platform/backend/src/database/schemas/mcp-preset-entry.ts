@@ -33,6 +33,7 @@ const mcpPresetEntriesTable = pgTable(
      */
     validationRegex: text("validation_regex"),
     createdAt: timestamp("created_at", { mode: "date" }).notNull().defaultNow(),
+    deletedAt: timestamp("deleted_at", { mode: "date" }),
   },
   (table) => [
     unique("mcp_preset_entry_org_name_unique").on(

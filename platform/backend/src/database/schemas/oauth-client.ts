@@ -33,6 +33,7 @@ const oauthClient = pgTable("oauth_client", {
   requirePKCE: boolean("require_pkce"),
   metadata: jsonb("metadata"),
   createdAt: timestamp("created_at").defaultNow().notNull(),
+  deletedAt: timestamp("deleted_at", { mode: "date" }),
   updatedAt: timestamp("updated_at")
     .defaultNow()
     .$onUpdate(() => new Date())

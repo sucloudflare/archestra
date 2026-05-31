@@ -32,6 +32,7 @@ const tasksTable = pgTable(
     lastError: text("last_error"),
     periodic: boolean("periodic").notNull().default(false),
     createdAt: timestamp("created_at", { mode: "date" }).notNull().defaultNow(),
+    deletedAt: timestamp("deleted_at", { mode: "date" }),
   },
   (table) => [
     index("tasks_dequeue_idx").on(

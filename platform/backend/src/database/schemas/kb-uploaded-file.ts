@@ -48,6 +48,7 @@ const kbUploadedFilesTable = pgTable(
       .default("completed"),
     processingError: text("processing_error"),
     createdAt: timestamp("created_at", { mode: "date" }).notNull().defaultNow(),
+    deletedAt: timestamp("deleted_at", { mode: "date" }),
   },
   (table) => [
     index("kb_uploaded_files_connector_id_idx").on(table.connectorId),

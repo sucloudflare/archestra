@@ -38,6 +38,7 @@ const skillShareLinkRevisionsTable = pgTable(
     /** `commit_sha` of the previous revision (NULL only when `sequence = 1`). */
     parentSha: text("parent_sha"),
     createdAt: timestamp("created_at", { mode: "date", withTimezone: true })
+    deletedAt: timestamp("deleted_at", { mode: "date" }),
       .notNull()
       .default(sql`now()`),
     /** Full byte-for-byte file list at this revision, sufficient to rebuild the tree. */

@@ -20,6 +20,7 @@ const member = pgTable(
     // It's because better-auth references the roles by identifiers not uuids.
     role: text("role").default(MEMBER_ROLE_NAME).notNull(),
     createdAt: timestamp("created_at").notNull(),
+    deletedAt: timestamp("deleted_at", { mode: "date" }),
     defaultAgentId: uuid("default_agent_id").references(() => agentsTable.id, {
       onDelete: "set null",
     }),

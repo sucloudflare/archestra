@@ -15,6 +15,7 @@ const teamVaultFolderTable = pgTable("team_vault_folder", {
   /** Vault folder path, e.g., "secret/data/engineering" */
   vaultPath: text("vault_path").notNull(),
   createdAt: timestamp("created_at").notNull(),
+  deletedAt: timestamp("deleted_at", { mode: "date" }),
   updatedAt: timestamp("updated_at")
     .$onUpdate(() => new Date())
     .notNull(),

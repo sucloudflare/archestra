@@ -15,6 +15,7 @@ const invitation = pgTable("invitation", {
     .notNull()
     .references(() => usersTable.id, { onDelete: "cascade" }),
   createdAt: timestamp("created_at").notNull().defaultNow(),
+  deletedAt: timestamp("deleted_at", { mode: "date" }),
 });
 
 export default invitation;

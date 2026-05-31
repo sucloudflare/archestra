@@ -41,6 +41,7 @@ const knowledgeBaseConnectorsTable = pgTable(
     lastSyncError: text("last_sync_error"),
     checkpoint: jsonb("checkpoint").$type<ConnectorCheckpoint>(),
     createdAt: timestamp("created_at", { mode: "date" }).notNull().defaultNow(),
+    deletedAt: timestamp("deleted_at", { mode: "date" }),
     updatedAt: timestamp("updated_at", { mode: "date" })
       .notNull()
       .defaultNow()
@@ -72,6 +73,7 @@ export const knowledgeBaseConnectorAssignmentsTable = pgTable(
         onDelete: "cascade",
       }),
     createdAt: timestamp("created_at", { mode: "date" }).notNull().defaultNow(),
+    deletedAt: timestamp("deleted_at", { mode: "date" }),
   },
   (table) => [
     index("kb_connector_assignment_kb_id_idx").on(table.knowledgeBaseId),

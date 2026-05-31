@@ -33,6 +33,7 @@ const skillSandboxCommandsTable = pgTable(
     /** Wall-clock timeout (seconds) used when this command was executed; replays use this value. */
     timeoutSeconds: integer("timeout_seconds").notNull(),
     createdAt: timestamp("created_at", { mode: "date" }).notNull().defaultNow(),
+    deletedAt: timestamp("deleted_at", { mode: "date" }),
   },
   (table) => [
     index("skill_sandbox_commands_sandbox_id_idx").on(table.sandboxId),

@@ -33,6 +33,7 @@ const connectorRunsTable = pgTable(
     logs: text("logs"),
     checkpoint: jsonb("checkpoint").$type<Record<string, unknown>>(),
     createdAt: timestamp("created_at", { mode: "date" }).notNull().defaultNow(),
+    deletedAt: timestamp("deleted_at", { mode: "date" }),
   },
   (table) => [index("connector_runs_connector_id_idx").on(table.connectorId)],
 );

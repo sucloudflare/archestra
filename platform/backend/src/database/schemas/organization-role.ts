@@ -13,6 +13,7 @@ export const organizationRole = pgTable(
     description: text("description"),
     permission: text("permission").notNull(),
     createdAt: timestamp("created_at").defaultNow().notNull(),
+    deletedAt: timestamp("deleted_at", { mode: "date" }),
     updatedAt: timestamp("updated_at").$onUpdate(
       () => /* @__PURE__ */ new Date(),
     ),

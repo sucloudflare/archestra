@@ -28,6 +28,7 @@ const skillSandboxFileSnapshotsTable = pgTable(
     /** File contents — UTF-8 text or base64-encoded bytes (see `encoding`). */
     content: text("content").notNull(),
     createdAt: timestamp("created_at", { mode: "date" }).notNull().defaultNow(),
+    deletedAt: timestamp("deleted_at", { mode: "date" }),
   },
   (table) => [
     index("skill_sandbox_file_snapshots_sandbox_id_idx").on(table.sandboxId),

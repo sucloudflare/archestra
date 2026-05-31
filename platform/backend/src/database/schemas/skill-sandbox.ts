@@ -40,6 +40,7 @@ const skillSandboxesTable = pgTable(
     /** Working directory used when a command does not provide an explicit cwd. */
     defaultCwd: text("default_cwd").notNull(),
     createdAt: timestamp("created_at", { mode: "date" }).notNull().defaultNow(),
+    deletedAt: timestamp("deleted_at", { mode: "date" }),
   },
   (table) => [
     index("skill_sandboxes_organization_id_idx").on(table.organizationId),

@@ -16,6 +16,7 @@ const mcpCatalogLabelsTable = pgTable(
       .notNull()
       .references(() => labelValueTable.id, { onDelete: "cascade" }),
     createdAt: timestamp("created_at", { mode: "date" }).notNull().defaultNow(),
+    deletedAt: timestamp("deleted_at", { mode: "date" }),
   },
   (table) => ({
     pk: primaryKey({ columns: [table.catalogId, table.keyId] }),

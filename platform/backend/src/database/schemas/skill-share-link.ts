@@ -42,6 +42,7 @@ const skillShareLinksTable = pgTable(
     revokedAt: timestamp("revoked_at", { mode: "date" }),
     lastUsedAt: timestamp("last_used_at", { mode: "date" }),
     createdAt: timestamp("created_at", { mode: "date" }).notNull().defaultNow(),
+    deletedAt: timestamp("deleted_at", { mode: "date" }),
     updatedAt: timestamp("updated_at", { mode: "date" })
       .notNull()
       .defaultNow()
@@ -69,6 +70,7 @@ export const skillShareLinkSkillsTable = pgTable(
       .notNull()
       .references(() => skillsTable.id, { onDelete: "cascade" }),
     createdAt: timestamp("created_at", { mode: "date" }).notNull().defaultNow(),
+    deletedAt: timestamp("deleted_at", { mode: "date" }),
   },
   (table) => [
     primaryKey({ columns: [table.shareLinkId, table.skillId] }),

@@ -19,6 +19,7 @@ const oauthRefreshToken = pgTable("oauth_refresh_token", {
   authTime: timestamp("auth_time"),
   expiresAt: timestamp("expires_at").notNull(),
   createdAt: timestamp("created_at").defaultNow().notNull(),
+  deletedAt: timestamp("deleted_at", { mode: "date" }),
   revoked: timestamp("revoked"),
   scopes: text("scopes").array(),
 });

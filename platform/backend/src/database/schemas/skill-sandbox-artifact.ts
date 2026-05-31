@@ -36,6 +36,7 @@ const skillSandboxArtifactsTable = pgTable(
     sizeBytes: integer("size_bytes").notNull(),
     data: bytea("data").notNull(),
     createdAt: timestamp("created_at", { mode: "date" }).notNull().defaultNow(),
+    deletedAt: timestamp("deleted_at", { mode: "date" }),
   },
   (table) => [
     index("skill_sandbox_artifacts_sandbox_id_idx").on(table.sandboxId),

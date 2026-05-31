@@ -24,6 +24,7 @@ const conversationCompactionsTable = pgTable(
     originalTokenEstimate: integer("original_token_estimate").notNull(),
     compactedTokenEstimate: integer("compacted_token_estimate").notNull(),
     createdAt: timestamp("created_at", { mode: "date" }).notNull().defaultNow(),
+    deletedAt: timestamp("deleted_at", { mode: "date" }),
   },
   (table) => ({
     conversationIdCreatedAtIdx: index(

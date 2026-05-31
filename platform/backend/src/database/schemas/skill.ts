@@ -66,6 +66,7 @@ const skillsTable = pgTable(
     /** Commit SHA the skill was imported at, when known. */
     sourceCommit: text("source_commit"),
     createdAt: timestamp("created_at", { mode: "date" }).notNull().defaultNow(),
+    deletedAt: timestamp("deleted_at", { mode: "date" }),
     updatedAt: timestamp("updated_at", { mode: "date" })
       .notNull()
       .defaultNow()

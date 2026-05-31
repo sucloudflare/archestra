@@ -28,6 +28,7 @@ const scheduleTriggerRunsTable = pgTable(
     error: text("error"),
     artifact: text("artifact"),
     createdAt: timestamp("created_at", { withTimezone: true, mode: "date" })
+    deletedAt: timestamp("deleted_at", { mode: "date" }),
       .notNull()
       .defaultNow(),
   },

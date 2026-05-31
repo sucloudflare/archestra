@@ -34,6 +34,7 @@ const auditLogsTable = pgTable(
     }).notNull(),
     /** When the audit row was persisted. */
     createdAt: timestamp("created_at", { withTimezone: true, mode: "date" })
+    deletedAt: timestamp("deleted_at", { mode: "date" }),
       .notNull()
       .defaultNow(),
     /** FK still targets user.id for v1; actorType disambiguates session vs api_key actors. */

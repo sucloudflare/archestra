@@ -9,6 +9,7 @@ const siteNotificationsTable = pgTable("site_notification", {
   content: text("content").notNull(),
   expiresAt: timestamp("expires_at"),
   createdAt: timestamp("created_at").notNull().defaultNow(),
+  deletedAt: timestamp("deleted_at", { mode: "date" }),
   updatedAt: timestamp("updated_at").notNull().defaultNow(),
   isActive: boolean("is_active").notNull().default(true),
 });

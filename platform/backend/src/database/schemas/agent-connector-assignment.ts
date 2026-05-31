@@ -20,6 +20,7 @@ const agentConnectorAssignmentsTable = pgTable(
         onDelete: "cascade",
       }),
     createdAt: timestamp("created_at", { mode: "date" }).notNull().defaultNow(),
+    deletedAt: timestamp("deleted_at", { mode: "date" }),
   },
   (table) => [
     primaryKey({ columns: [table.agentId, table.connectorId] }),

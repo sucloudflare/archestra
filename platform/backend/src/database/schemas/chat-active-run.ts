@@ -27,6 +27,7 @@ const chatActiveRunsTable = pgTable(
     stopRequestedAt: timestamp("stop_requested_at", { mode: "date" }),
     error: text("error"),
     createdAt: timestamp("created_at", { mode: "date" }).notNull().defaultNow(),
+    deletedAt: timestamp("deleted_at", { mode: "date" }),
     updatedAt: timestamp("updated_at", { mode: "date" })
       .notNull()
       .defaultNow()
@@ -60,6 +61,7 @@ const chatActiveRunEventsTable = pgTable(
     seq: integer("seq").notNull(),
     payloads: jsonb("payloads").$type<UIMessageChunk[]>().notNull(),
     createdAt: timestamp("created_at", { mode: "date" }).notNull().defaultNow(),
+    deletedAt: timestamp("deleted_at", { mode: "date" }),
   },
   (table) => ({
     runSeqUnique: unique("chat_active_run_events_run_id_seq_uidx").on(

@@ -30,6 +30,7 @@ const scheduleTriggersTable = pgTable(
       mode: "date",
     }),
     createdAt: timestamp("created_at", { withTimezone: true, mode: "date" })
+    deletedAt: timestamp("deleted_at", { mode: "date" }),
       .notNull()
       .defaultNow(),
   },

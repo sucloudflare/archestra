@@ -18,6 +18,7 @@ const agentTeamTable = pgTable(
       .notNull()
       .references(() => team.id, { onDelete: "cascade" }),
     createdAt: timestamp("created_at", { mode: "date" }).notNull().defaultNow(),
+    deletedAt: timestamp("deleted_at", { mode: "date" }),
   },
   (table) => ({
     pk: primaryKey({ columns: [table.agentId, table.teamId] }),

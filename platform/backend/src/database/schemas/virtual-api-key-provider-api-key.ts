@@ -21,6 +21,7 @@ const virtualApiKeyProviderApiKeysTable = pgTable(
       .notNull()
       .references(() => llmProviderApiKeysTable.id, { onDelete: "cascade" }),
     createdAt: timestamp("created_at", { mode: "date" }).notNull().defaultNow(),
+    deletedAt: timestamp("deleted_at", { mode: "date" }),
   },
   (table) => [
     primaryKey({ columns: [table.virtualApiKeyId, table.provider] }),

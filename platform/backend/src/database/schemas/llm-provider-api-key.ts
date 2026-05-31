@@ -47,6 +47,7 @@ const llmProviderApiKeysTable = pgTable(
     /** When multiple LLM provider API keys exist for the same provider+scope, the primary key is preferred */
     isPrimary: boolean("is_primary").notNull().default(false),
     createdAt: timestamp("created_at", { mode: "date" }).notNull().defaultNow(),
+    deletedAt: timestamp("deleted_at", { mode: "date" }),
     updatedAt: timestamp("updated_at", { mode: "date" })
       .notNull()
       .defaultNow()

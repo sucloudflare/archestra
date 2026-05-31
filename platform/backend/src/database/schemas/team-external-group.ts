@@ -25,6 +25,7 @@ const teamExternalGroupsTable = pgTable(
      */
     groupIdentifier: text("group_identifier").notNull(),
     createdAt: timestamp("created_at").notNull().defaultNow(),
+    deletedAt: timestamp("deleted_at", { mode: "date" }),
   },
   (table) => [
     // Ensure unique combination of team and group

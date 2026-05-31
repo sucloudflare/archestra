@@ -36,6 +36,7 @@ const skillFilesTable = pgTable(
     /** Coarse classification derived from the path. */
     kind: text("kind").$type<SkillFileKind>().notNull(),
     createdAt: timestamp("created_at", { mode: "date" }).notNull().defaultNow(),
+    deletedAt: timestamp("deleted_at", { mode: "date" }),
   },
   (table) => [
     index("skill_files_skill_id_idx").on(table.skillId),

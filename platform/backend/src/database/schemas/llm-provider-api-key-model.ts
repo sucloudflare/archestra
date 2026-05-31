@@ -33,6 +33,7 @@ const llmProviderApiKeyModelsTable = pgTable(
     /** Whether this model is marked as the best (highest quality) for this API key */
     isBest: boolean("is_best").notNull().default(false),
     createdAt: timestamp("created_at", { mode: "date" }).notNull().defaultNow(),
+    deletedAt: timestamp("deleted_at", { mode: "date" }),
   },
   (table) => ({
     /** Prevent duplicate API key + model combinations */
